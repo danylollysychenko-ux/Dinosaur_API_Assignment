@@ -1,122 +1,122 @@
 [
-  {
-    "dinosaur_id": 1,
-    "name": "Tyrannosaurus",
-    "period": "Cretaceous",
-    "diet": "Carnivore",
-    "length_m": 12,
-    "weight_kg": 8000,
-    "discovery_year": 1905,
-    "can_fly": false
-  },
-  {
-    "dinosaur_id": 2,
-    "name": "Triceratops",
-    "period": "Cretaceous",
-    "diet": "Herbivore",
-    "length_m": 9,
-    "weight_kg": 6000,
-    "discovery_year": 1889,
-    "can_fly": false
-  },
-  {
-    "dinosaur_id": 3,
-    "name": "Stegosaurus",
-    "period": "Jurassic",
-    "diet": "Herbivore",
-    "length_m": 7,
-    "weight_kg": 3500,
-    "discovery_year": 1877,
-    "can_fly": false
-  },
-  {
-    "dinosaur_id": 4,
-    "name": "Velociraptor",
-    "period": "Cretaceous",
-    "diet": "Carnivore",
-    "length_m": 2,
-    "weight_kg": 15,
-    "discovery_year": 1924,
-    "can_fly": false
-  },
-  {
-    "dinosaur_id": 5,
-    "name": "Brachiosaurus",
-    "period": "Jurassic",
-    "diet": "Herbivore",
-    "length_m": 22,
-    "weight_kg": 35000,
-    "discovery_year": 1903,
-    "can_fly": false
-  },
-  {
-    "dinosaur_id": 6,
-    "name": "Allosaurus",
-    "period": "Jurassic",
-    "diet": "Carnivore",
-    "length_m": 9,
-    "weight_kg": 2000,
-    "discovery_year": 1877,
-    "can_fly": false
-  },
-  {
-    "dinosaur_id": 7,
-    "name": "Plateosaurus",
-    "period": "Triassic",
-    "diet": "Herbivore",
-    "length_m": 8,
-    "weight_kg": 1000,
-    "discovery_year": 1837,
-    "can_fly": false
-  },
-  {
-    "dinosaur_id": 8,
-    "name": "Coelophysis",
-    "period": "Triassic",
-    "diet": "Carnivore",
-    "length_m": 3,
-    "weight_kg": 20,
-    "discovery_year": 1889,
-    "can_fly": false
-  },
-  {
-    "dinosaur_id": 9,
-    "name": "Oviraptor",
-    "period": "Cretaceous",
-    "diet": "Omnivore",
-    "length_m": 1.6,
-    "weight_kg": 33,
-    "discovery_year": 1924,
-    "can_fly": false
-  },
-  {
-    "dinosaur_id": 10,
-    "name": "Archaeopteryx",
-    "period": "Jurassic",
-    "diet": "Carnivore",
-    "length_m": 0.5,
-    "weight_kg": 0.8,
-    "discovery_year": 1861,
-    "can_fly": true
-  },
-  {
-    "dinosaur_id": 11,
-    "name": "Ankylosaurus",
-    "period": "Cretaceous",
-    "diet": "Herbivore",
-    "length_m": 7,
-    "weight_kg": 5000,
-    "discovery_year": 1908,
-    "can_fly": false
-  },
-  {
-    "dinosaur_id": 12,
-    "name": "Spinosaurus",
-    "period": "Cretaceous",
-    "diet": "Carnivore",
-    "length_m": 14,
-    "weight_kg": 7000,
-    "discovery_year": 1915,
-    "can_fly": false
-  }
+    {
+        "dinosaur_id": 1,
+        "name": "Tyrannosaurus",
+        "period": "Cretaceous",
+        "diet": "Carnivore",
+        "length_m": 12,
+        "weight_kg": 8000,
+        "discovery_year": 1905,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 2,
+        "name": "Triceratops",
+        "period": "Cretaceous",
+        "diet": "Herbivore",
+        "length_m": 9,
+        "weight_kg": 6000,
+        "discovery_year": 1889,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 3,
+        "name": "Stegosaurus",
+        "period": "Jurassic",
+        "diet": "Herbivore",
+        "length_m": 7,
+        "weight_kg": 3500,
+        "discovery_year": 1877,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 4,
+        "name": "Velociraptor",
+        "period": "Cretaceous",
+        "diet": "Carnivore",
+        "length_m": 2,
+        "weight_kg": 15,
+        "discovery_year": 1924,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 5,
+        "name": "Brachiosaurus",
+        "period": "Jurassic",
+        "diet": "Herbivore",
+        "length_m": 22,
+        "weight_kg": 35000,
+        "discovery_year": 1903,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 6,
+        "name": "Allosaurus",
+        "period": "Jurassic",
+        "diet": "Carnivore",
+        "length_m": 9,
+        "weight_kg": 2000,
+        "discovery_year": 1877,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 7,
+        "name": "Plateosaurus",
+        "period": "Triassic",
+        "diet": "Herbivore",
+        "length_m": 8,
+        "weight_kg": 1000,
+        "discovery_year": 1837,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 8,
+        "name": "Coelophysis",
+        "period": "Triassic",
+        "diet": "Carnivore",
+        "length_m": 3,
+        "weight_kg": 20,
+        "discovery_year": 1889,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 9,
+        "name": "Oviraptor",
+        "period": "Cretaceous",
+        "diet": "Omnivore",
+        "length_m": 1.6,
+        "weight_kg": 33,
+        "discovery_year": 1924,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 11,
+        "name": "Ankylosaurus",
+        "period": "Cretaceous",
+        "diet": "Herbivore",
+        "length_m": 7,
+        "weight_kg": 5000,
+        "discovery_year": 1908,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 12,
+        "name": "Spinosaurus",
+        "period": "Cretaceous",
+        "diet": "Carnivore",
+        "length_m": 14,
+        "weight_kg": 7000,
+        "discovery_year": 1915,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 13,
+        "name": "Diplodocus",
+        "period": "Jurassic",
+        "diet": "Herbivore",
+        "length_m": 25,
+        "weight_kg": 15000,
+        "discovery_year": 1878,
+        "can_fly": false
+    }
 ]
