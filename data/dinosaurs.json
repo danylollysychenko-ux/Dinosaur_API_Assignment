@@ -21,11 +21,11 @@
     },
     {
         "dinosaur_id": 3,
-        "name": "Stegosaurus",
-        "period": "Jurassic",
+        "name": "hello world",
+        "period": "I don't know",
         "diet": "Herbivore",
-        "length_m": 7,
-        "weight_kg": 3500,
+        "length_m": 367,
+        "weight_kg": 1000000,
         "discovery_year": 1877,
         "can_fly": false
     },
@@ -51,12 +51,12 @@
     },
     {
         "dinosaur_id": 6,
-        "name": "Allosaurus",
-        "period": "Jurassic",
-        "diet": "Carnivore",
-        "length_m": 9,
-        "weight_kg": 2000,
-        "discovery_year": 1877,
+        "name": "Iguanodon",
+        "period": "Cretaceous",
+        "diet": "Herbivore",
+        "length_m": 10,
+        "weight_kg": 3500,
+        "discovery_year": 1825,
         "can_fly": false
     },
     {
@@ -71,36 +71,6 @@
     },
     {
         "dinosaur_id": 8,
-        "name": "Coelophysis",
-        "period": "Triassic",
-        "diet": "Carnivore",
-        "length_m": 3,
-        "weight_kg": 20,
-        "discovery_year": 1889,
-        "can_fly": false
-    },
-    {
-        "dinosaur_id": 9,
-        "name": "Oviraptor",
-        "period": "Cretaceous",
-        "diet": "Omnivore",
-        "length_m": 1.6,
-        "weight_kg": 33,
-        "discovery_year": 1924,
-        "can_fly": false
-    },
-    {
-        "dinosaur_id": 11,
-        "name": "Ankylosaurus",
-        "period": "Cretaceous",
-        "diet": "Herbivore",
-        "length_m": 7,
-        "weight_kg": 5000,
-        "discovery_year": 1908,
-        "can_fly": false
-    },
-    {
-        "dinosaur_id": 12,
         "name": "Spinosaurus",
         "period": "Cretaceous",
         "diet": "Carnivore",
@@ -110,7 +80,77 @@
         "can_fly": false
     },
     {
+        "dinosaur_id": 9,
+        "name": "Therizinosaurus",
+        "period": "Cretaceous",
+        "diet": "Herbivore",
+        "length_m": 10,
+        "weight_kg": 5000,
+        "discovery_year": 1954,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 11,
+        "name": "Coelophysis",
+        "period": "Triassic",
+        "diet": "Carnivore",
+        "length_m": 3,
+        "weight_kg": 20,
+        "discovery_year": 1889,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 12,
+        "name": "Archaeopteryx",
+        "period": "Jurassic",
+        "diet": "Carnivore",
+        "length_m": 0.5,
+        "weight_kg": 1,
+        "discovery_year": 1861,
+        "can_fly": true
+    },
+    {
         "dinosaur_id": 13,
+        "name": "Microraptor",
+        "period": "Cretaceous",
+        "diet": "Carnivore",
+        "length_m": 0.8,
+        "weight_kg": 1,
+        "discovery_year": 2000,
+        "can_fly": true
+    },
+    {
+        "dinosaur_id": 14,
+        "name": "Confuciusornis",
+        "period": "Cretaceous",
+        "diet": "Omnivore",
+        "length_m": 0.5,
+        "weight_kg": 0.5,
+        "discovery_year": 1995,
+        "can_fly": true
+    },
+    {
+        "dinosaur_id": 15,
+        "name": "Ichthyornis",
+        "period": "Cretaceous",
+        "diet": "Carnivore",
+        "length_m": 0.6,
+        "weight_kg": 0.3,
+        "discovery_year": 1872,
+        "can_fly": true
+    },
+    {
+        "dinosaur_id": 16,
+        "name": "Diplodocus",
+        "period": "Jurassic",
+        "diet": "Herbivore",
+        "length_m": 25,
+        "weight_kg": 15000,
+        "discovery_year": 1878,
+        "can_fly": false
+    },
+    {
+        "dinosaur_id": 17,
         "name": "Diplodocus",
         "period": "Jurassic",
         "diet": "Herbivore",

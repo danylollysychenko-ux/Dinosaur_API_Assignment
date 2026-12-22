@@ -2,12 +2,16 @@ import express from "express";
 import fs from "node:fs";
 import { validateHeaderName } from "node:http";
 import path from "node:path";
+import {
+  validateDinosaur,
+  validateDinosaurUpdate,
+} from "./middleware/dinosaurValidation.js";
 
 const app = express();
 const PORT = 4000;
 const FILE_PATH = path.resolve("data", "dinosaurs.json");
 
-function loadDinosaurs() {
+export function loadDinosaurs() {
   const contents = fs.readFileSync(FILE_PATH, "utf-8");
   return JSON.parse(contents);
 }
@@ -25,7 +29,48 @@ app.get("/", (req, res) => {
 
 app.get("/dinosaurs/statistics", (req, res) => {
   const dinosaurs = loadDinosaurs();
-  res.json({ "count of dinosaurs": dinosaurs.length });
+  let periodCounts = {};
+  let dietCounts = {};
+  let flying = 0;
+  let biggestDino = 0;
+  let biggestDinoName = "";
+
+  for (const dino of Object.values(dinosaurs)) {
+    periodCounts[dino.period] = (periodCounts[dino.period] || 0) + 1;
+  }
+
+  for (const dino of Object.values(dinosaurs)) {
+    dietCounts[dino.diet] = (dietCounts[dino.diet] || 0) + 1;
+  }
+
+  for (const dino of Object.values(dinosaurs)) {
+    if (dino.can_fly === true) {
+      flying += 1;
+    }
+  }
+
+  for (const dino of Object.values(dinosaurs)) {
+    if (dino.length_m > biggestDino) {
+      biggestDino = dino.length_m;
+      biggestDinoName = dino["name"];
+    }
+  }
+
+  for (const dino of Object.values(dinosaurs)) {
+    if (dino.weight_kg > biggestDino) {
+      biggestDino = dino.weight_kg;
+      biggestDinoName = dino["name"];
+    }
+  }
+
+  res.json({
+    total_dinosaurs: dinosaurs.length,
+    period_counts: periodCounts,
+    diet_counts: dietCounts,
+    flying_dinosaurs: flying,
+    longest_dinosaur: biggestDinoName,
+    heaviest_dinosaur: biggestDinoName,
+  });
 });
 
 function validateDinosaurId(req, res, next) {
@@ -42,7 +87,7 @@ app.get("/dinosaurs/:id", validateDinosaurId, (req, res) => {
   const dinosaurs = loadDinosaurs();
   const dinosaur = dinosaurs.find((s) => s.dinosaur_id === id);
   if (!dinosaur) {
-    return res.status(404).json({ error: "Dinosaur not foud" });
+    return res.status(404).json({ error: "Dinosaur not found" });
   }
   res.json(dinosaur);
 });
@@ -54,7 +99,7 @@ app.get("/dinosaurs", (req, res) => {
   console.log(`Fly stat: ${can_fly}`);
   if (name) {
     dinosaurs = dinosaurs.filter(
-      (s) => s.name.toLowerCase() === name.toLowerCase(),
+      (s) => s.name.toLowerCase().includes(name.toLowerCase()),
     );
   }
   if (period) {
@@ -82,11 +127,8 @@ app.get("/dinosaurs", (req, res) => {
   res.json(dinosaurs);
 });
 
-function validateDinosaur(req, res, next){
-  const {name, period, diet, length_m, weight_kg, }
-}
-
-app.post("/dinosaurs",  (req, res) => {
+// made a function called validateDinosaur and added it to the post below
+app.post("/dinosaurs", validateDinosaur, (req, res) => {
   const { name, period, diet, length_m, weight_kg, discovery_year, can_fly } =
     req.body ?? {};
   const dinosaurs = loadDinosaurs();
@@ -107,61 +149,72 @@ app.post("/dinosaurs",  (req, res) => {
   res.status(201).json(newDinosaur);
 });
 
-app.patch("/dinosaurs/:id", validateDinosaurId, (req, res) => {
-  const id = Number(req.params.id);
-  const dinosaurs = loadDinosaurs();
-  const dinosaur = dinosaurs.find((s) => s.dinosaur_id === id);
-  if (!dinosaur) {
-    return res.status(404).json({ error: "Dinosaur not found" });
-  }
-  const { name, period, diet, length_m, weight_kg, discovery_year, can_fly } =
-    req.body ?? {};
-  if (
-    name === undefined &&
-    period === undefined &&
-    diet === undefined &&
-    length_m === undefined &&
-    weight_kg === undefined &&
-    discovery_year === undefined &&
-    can_fly === undefined
-  ) {
-    return res.status(400).json({ error: "No valid fields provided" });
-  }
+app.patch(
+  "/dinosaurs/:id",
+  validateDinosaurId,
+  validateDinosaurUpdate,
+  (req, res) => {
+    const id = Number(req.params.id);
+    const dinosaurs = loadDinosaurs();
+    const dinosaur = dinosaurs.find((s) => s.dinosaur_id === id);
+    if (!dinosaur) {
+      return res.status(404).json({ error: "Dinosaur not found" });
+    }
+    const { name, period, diet, length_m, weight_kg, discovery_year, can_fly } =
+      req.body ?? {};
+    if (
+      name === undefined &&
+      period === undefined &&
+      diet === undefined &&
+      length_m === undefined &&
+      weight_kg === undefined &&
+      discovery_year === undefined &&
+      can_fly === undefined
+    ) {
+      return res.status(400).json({ error: "No valid fields provided" });
+    }
 
-  if (name !== undefined && (typeof name !== "string" || name.trim() === "")) {
-    return res.status(400).json({ error: "Invalid name" });
-  }
-  if (
-    period !== undefined &&
-    (typeof period !== "string" || period.trim() === "")
-  ) {
-    return res.status(400).json({ error: "Invalid period" });
-  }
-  if (diet !== undefined && (typeof diet !== "string" || diet.trim() === "")) {
-    return res.status(400).json({ error: "Invalid diet" });
-  }
-  if (length_m !== undefined && !Number.isInteger(length_m)) {
-    return res.status(400).json({ error: "Invalid length" });
-  }
-  if (weight_kg !== undefined && !Number.isInteger(weight_kg)) {
-    return res.status(400).json({ error: "Invalid weight" });
-  }
-  if (discovery_year !== undefined && !Number.isInteger(discovery_year)) {
-    return res.status(400).json({ error: "Invalid discovery year" });
-  }
-  if (can_fly !== undefined && (!can_fly) instanceof Boolean) {
-    return res.status(400).json({ error: "Invalid boolean" });
-  }
-  if (name !== undefined) dinosaur.name = name.trim();
-  if (period !== undefined) dinosaur.period = period.trim();
-  if (diet !== undefined) dinosaur.diet = diet.trim();
-  if (length_m !== undefined) dinosaur.length_m = length_m;
-  if (weight_kg !== undefined) dinosaur.weight_kg = weight_kg;
-  if (discovery_year !== undefined) dinosaur.discovery_year = discovery_year;
-  if (can_fly !== undefined) dinosaur.can_fly = can_fly;
-  saveDinosaurs(dinosaurs);
-  res.json(dinosaur);
-});
+    if (
+      name !== undefined &&
+      (typeof name !== "string" || name.trim() === "")
+    ) {
+      return res.status(400).json({ error: "Invalid name" });
+    }
+    if (
+      period !== undefined &&
+      (typeof period !== "string" || period.trim() === "")
+    ) {
+      return res.status(400).json({ error: "Invalid period" });
+    }
+    if (
+      diet !== undefined &&
+      (typeof diet !== "string" || diet.trim() === "")
+    ) {
+      return res.status(400).json({ error: "Invalid diet" });
+    }
+    if (length_m !== undefined && !Number.isInteger(length_m)) {
+      return res.status(400).json({ error: "Invalid length" });
+    }
+    if (weight_kg !== undefined && !Number.isInteger(weight_kg)) {
+      return res.status(400).json({ error: "Invalid weight" });
+    }
+    if (discovery_year !== undefined && !Number.isInteger(discovery_year)) {
+      return res.status(400).json({ error: "Invalid discovery year" });
+    }
+    if (can_fly !== undefined && (!can_fly) instanceof Boolean) {
+      return res.status(400).json({ error: "Invalid boolean" });
+    }
+    if (name !== undefined) dinosaur.name = name.trim();
+    if (period !== undefined) dinosaur.period = period.trim();
+    if (diet !== undefined) dinosaur.diet = diet.trim();
+    if (length_m !== undefined) dinosaur.length_m = length_m;
+    if (weight_kg !== undefined) dinosaur.weight_kg = weight_kg;
+    if (discovery_year !== undefined) dinosaur.discovery_year = discovery_year;
+    if (can_fly !== undefined) dinosaur.can_fly = can_fly;
+    saveDinosaurs(dinosaurs);
+    res.json(dinosaur);
+  },
+);
 
 app.delete("/dinosaurs/:id", validateDinosaurId, (req, res) => {
   const id = Number(req.params.id);

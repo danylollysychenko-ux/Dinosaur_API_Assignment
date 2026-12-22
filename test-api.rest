@@ -17,13 +17,13 @@ Content-Type: application/json
 }
 
 ###
-PATCH {{baseUrl}}/dinosaurs/10
+PATCH {{baseUrl}}/dinosaurs/17
 Content-Type: application/json
 
 {"discovery_year": 1800}
 
 ###
-PATCH {{baseUrl}}/dinosaurs/10
+PATCH {{baseUrl}}/dinosaurs/11
 Content-Type: application/json
 
 {"name": "Your mom", "diet": "food"}

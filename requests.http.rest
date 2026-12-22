@@ -1,0 +1,154 @@
+@baseUrl = http://localhost:4000
+### Retrieve all dinosaurs 
+
+GET {{baseUrl}}/dinosaurs
+
+# ### Combine filters 
+# GET {{baseUrl}}/dinosaurs?period=Jurassic&diet=Herbivore
+
+###4
+GET {{baseUrl}}/dinosaurs/25
+# error: Dinosaur not found
+
+###
+GET {{baseUrl}}/dinosaurs/hellow
+# error: Invalid dinosaur ID
+
+###
+Get {{baseUrl}}/dinosaurs/?name=Spinosau
+# Pulls up what might include that partial name
+
+###
+GET {{baseUrl}}/dinosaurs/?period=Cretaceous
+# Pulls up what has Cretaceous period
+
+###
+Get {{baseUrl}}/dinosaurs/?diet=Carnivore
+# Pulls up what has the diet of a Canivore
+
+###
+GET {{baseUrl}}/dinosaurs/?min_length=12
+# Pulls up all the dinosaurs that have a minimum length of 12
+
+###
+GET {{baseUrl}}/dinosaurs/?max_length=1
+# Pulls all of the dinosaurs that have a maximum length of 1
+
+###
+GET {{baseUrl}}/dinosaurs/?can_fly=true
+# Pulls of the dinosaurs that can fly
+
+### Combine filters 
+GET {{baseUrl}}/dinosaurs/?period=Jurassic&diet=Herbivore
+# Pulls all of the dinosaurs that were in the Jurassic period
+# and has a diet of a Herbivore
+
+### Combine filters 
+GET {{baseUrl}}/dinosaurs/?period=asasdf
+# Doesn't show up anything just an empty list
+
+#Valid POST
+###
+POST {{baseUrl}}/dinosaurs
+Content-Type: application/json
+
+{ 
+    "name": "Diplodocus", 
+    "period": "Jurassic", 
+    "diet": "Herbivore", 
+    "length_m": 25, 
+    "weight_kg": 15000, 
+    "discovery_year": 1878, 
+    "can_fly": false 
+}
+
+# missing required property
+# come back to this one
+###
+POST {{baseUrl}}/dinosaurs
+Content-Type: application/json
+
+{ 
+    "period": "Jurassic", 
+    "diet": "Herbivore", 
+    "length_m": 25, 
+    "weight_kg": 15000, 
+    "discovery_year": 1878, 
+    "can_fly": false 
+}
+
+# Invalid property
+# Come back to this one
+###
+POST {{baseUrl}}/dinosaurs
+Content-Type: application/json
+
+{ 
+    "helloworld": "Diplodocus", 
+    "period": "Jurassic", 
+    "diet": "Herbivore", 
+    "length_m": 25, 
+    "weight_kg": 15000, 
+    "discovery_year": 1878, 
+    "can_fly": false 
+}
+
+# PATCH one property
+###
+PATCH {{baseUrl}}/dinosaurs/3
+Content-Type: application/json
+
+{
+    "weight_kg": 1000000
+}
+
+# PATCH multiple properties
+###
+PATCH {{baseUrl}}/dinosaurs/3
+Content-Type: application/json
+
+{
+    "name": "hello world",
+    "period": "I don't know",
+    "length_m": 367
+}
+
+# Delete existing dinosaur:
+###
+DELETE {{baseUrl}}/dinosaurs/10
+
+# Delete nonexistent dinosaur
+###
+DELETE {{baseUrl}}/dinosaurs/567
+# error dinosaur not found
+
+# Gets the statistics for the dinosaur
+###
+GET {{baseUrl}}/dinosaurs/statistics
+
+# -------------------------------------------------------
+# ------------------- Testing other things --------------
+
+### "Dinosaur not foud" (404)
+PATCH http://localhost:4000/dinosaurs/9999
+Content-Type: application/json
+
+{ "name": "Rex" }
+
+### "Not an object" (400)
+PATCH http://localhost:4000/dinosaurs/1
+Content-Type: application/json
+
+[]
+
+### "Unknown property color" (400)
+PATCH http://localhost:4000/dinosaurs/1
+Content-Type: application/json
+
+{ "color": "green" }
+
+### "Provide at least one property" (400)
+PATCH http://localhost:4000/dinosaurs/1
+Content-Type: application/json
+
+{}
